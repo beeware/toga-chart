@@ -74,6 +74,18 @@ class Chart(Widget):
     def layout(self, value):
         self.canvas.layout = value
 
+    @property
+    def enabled(self) -> bool:
+        """Is the widget currently enabled? i.e., can the user interact with the widget?
+        Like the Canvas it draws on, a Chart can't be disabled; this property will
+        always return True; any attempt to modify it will be ignored.
+        """
+        return True
+
+    @enabled.setter
+    def enabled(self, value: object) -> None:
+        pass
+
     def _draw(self, figure: Figure):
         """Draw the matplotlib figure onto the canvas.
 
