@@ -1,5 +1,6 @@
 import math
 import sys
+from collections.abc import Callable
 
 from matplotlib.backend_bases import RendererBase
 from matplotlib.figure import Figure
@@ -17,8 +18,8 @@ class Chart(Widget):
         self,
         id: str | None = None,
         style=None,
-        on_resize: callable | None = None,
-        on_draw: callable | None = None,
+        on_resize: Callable | None = None,
+        on_draw: Callable | None = None,
     ):
         """Create a new matplotlib chart.
 
